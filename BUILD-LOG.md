@@ -1475,3 +1475,16 @@ server/DNS, SMTP and backup-target inputs.
   secrets outside the platform's variable store when it cannot scope them.
 - Behind a CDN plus a platform proxy, read the visitor address from the CDN's own header, trusted only from the one
   verified peer, and only while the firewall admits the CDN alone. Prove it with a packet capture, not with config.
+
+## 2026-12-01 — DEC-031: Mengantar partner discount split recorded (docs only)
+
+- Executor: Claude Code (TokoΦ session, owner direction). Files: `DECISIONS.md` (DEC-031 row), `BUILD-LOG.md`.
+- Rule only: GeraiExpress keeps 5 points of the base partner discount, the extra discount goes to the gerai and is
+  applied sequentially, the platform remainder is gerai price minus Mengantar's actual charge. The per-courier partner
+  percentages are commercial terms and stay out of this public repository.
+- Measured (2026-12-01, public `allEstimatePublic`, non-partner account): Mengantar applies the extra additively to the
+  normal tariff (J&T 17000 at 20% + 5% -> `estimatedSpecialPrice` 12750). No code changed; `public-api.ts` still ignores
+  `discountExtraPercent`. No provider write, no deploy.
+- Re-measured on the docs' Jakarta pair: J&T/SPX 21000 -> 15750 (additive). Same response: discounts differ per service
+  (lite/cargo), some 0% couriers still return normal - Rp100, one cargo service's special does not match its percent;
+  DEC-031 item 5 records the edge rules that follow.
